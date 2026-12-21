@@ -1,7 +1,9 @@
 # Skill index
 
+Start with [ontology-select](ontology-select/SKILL.md) when the question is **which domains should connect, and why?** Bring the decision, an example question and the permitted sources. Follow the [topology strategy](../docs/topology-strategy.md) to map source records to a shared glossary and the paths each semantic view needs. A design review can end here, before extracting a single record.
+
+- [ontology-select](ontology-select/SKILL.md) — Choose domain boundaries, justify each bridge and record which questions must wait for evidence.
 - [ontology-discover](ontology-discover/SKILL.md) — Discover candidate concepts, relations and competency questions from a bounded domain or evidence corpus.
-- [ontology-select](ontology-select/SKILL.md) — Choose and safely compose ontology domain templates using competency questions, not file formats alone.
 - [ontology-model](ontology-model/SKILL.md) — Design typed entities, relations, direction, domain/range and cardinality for a reusable ontology template.
 - [ontology-align](ontology-align/SKILL.md) — Reconcile synonyms, homonyms and cross-domain identities without silent semantic merges.
 - [ontology-extract](ontology-extract/SKILL.md) — Extract evidence-linked candidate nodes and relation assertions from raw conversations, code or workflow sources.

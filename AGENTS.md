@@ -1,10 +1,10 @@
 # Agent operating contract
 
-Purpose: create and maintain reusable ontology engineering skills and domain templates with explicit evidence and testable semantics.
+Help domain owners choose a semantic topology for a decision. Keep the glossary, source mappings, evidence and view rules explicit and testable.
 
 ## Before changing anything
 1. Read README.md, docs/architecture.md and docs/evidence-policy.md.
-2. Determine whether the task is a *schema change*, *extraction*, *instance update*, *validation*, or *export*. Use the corresponding skills, not every skill.
+2. Determine whether the task is a *topology decision*, *schema change*, *extraction*, *instance update*, *validation*, or *export*. Use the corresponding skills, not every skill.
 3. Never assume external files, code, meetings or tickets are authoritative without a verifiable source reference.
 4. Do not ingest private or regulated information into examples. Use synthetic fixtures.
 
@@ -29,6 +29,7 @@ npm run demo
 Add or update tests and synthetic fixtures for new semantics. When introducing a breaking change, record a migration and version bump.
 
 ## Skill routing
+- Topology decisions use ontology-select and [the strategy guide](docs/topology-strategy.md). Start from the decision, view grain and authorized sources. Name every required bridge and gap. A plan can stand alone without extracting a graph.
 - Ambiguous concepts: ontology-discover, ontology-select, ontology-model.
 - Conflicting terms: ontology-align.
 - Source content: ontology-extract, ontology-resolve, ontology-link.

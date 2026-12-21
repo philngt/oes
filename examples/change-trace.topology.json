@@ -1,0 +1,79 @@
+{
+  "apiVersion": "oes.topology/v1",
+  "decision": "Which changes need follow-up before a release review, and who can clarify them?",
+  "revisitWhen": "Review the paths when the tracker changes identity rules or a deployment register becomes available.",
+  "concepts": {
+    "Commit": {
+      "domain": "Engineering",
+      "source": "examples/sources/cross-domain.md@cross-domain-v1 L28-L33",
+      "key": "Repository-scoped commit SHA"
+    },
+    "Ticket": {
+      "domain": "Planning",
+      "source": "examples/sources/cross-domain.md@cross-domain-v1 L18-L20",
+      "key": "Tracker-scoped ticket key"
+    },
+    "Task": {
+      "domain": "Delivery",
+      "source": "examples/sources/cross-domain.md@cross-domain-v1 L19-L22",
+      "key": "Workflow-scoped task ID"
+    },
+    "Person": {
+      "domain": "Delivery",
+      "source": "examples/sources/cross-domain.md@cross-domain-v1 L12-L14",
+      "key": "Person ID in this register, never the display name"
+    }
+  },
+  "links": {
+    "implementsTicket": {
+      "from": "Commit",
+      "to": "Ticket",
+      "basis": "Explicit implementation declaration (L29). Exclude a bare mention (L33)."
+    },
+    "tracksTask": {
+      "from": "Ticket",
+      "to": "Task",
+      "basis": "A tracking record explicitly names both IDs (L20)."
+    },
+    "assignedToPerson": {
+      "from": "Task",
+      "to": "Person",
+      "basis": "A task assignment identifies the person by ID (L21)."
+    }
+  },
+  "views": [
+    {
+      "id": "commit-inventory",
+      "owner": "Engineering",
+      "question": "How many commits are in the review snapshot?",
+      "root": "Commit",
+      "path": [],
+      "grain": "One commit per snapshot",
+      "rule": "Count distinct commits, including those without a ticket."
+    },
+    {
+      "id": "ticket-coverage",
+      "owner": "Release review",
+      "question": "What share of commits explicitly declare a ticket implementation?",
+      "root": "Commit",
+      "path": ["implementsTicket"],
+      "grain": "One commit per snapshot",
+      "rule": "Divide distinct commits with at least one asserted declaration by all distinct commits in the snapshot. Report unknown for an empty snapshot."
+    },
+    {
+      "id": "task-assignees",
+      "owner": "Delivery",
+      "question": "Who is assigned to a task tracked by a declared ticket for each commit?",
+      "root": "Commit",
+      "path": ["implementsTicket", "tracksTask", "assignedToPerson"],
+      "grain": "One distinct commit, task and person tuple per snapshot",
+      "rule": "List explicit asserted paths only. Preserve ticket IDs as provenance. A missing link leaves the assignee unknown."
+    },
+    {
+      "id": "deployed",
+      "owner": "Operations",
+      "question": "Which commits reached production?",
+      "gap": "No deployment observation ties a running revision to a commit. Obtain the release register and a reviewed mapping before reporting this view."
+    }
+  ]
+}

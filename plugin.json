@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ontology-engineering-skills",
   "version": "0.2.0",
-  "description": "Reusable evidence-first skills for discovering, modeling, validating, composing, and evolving domain ontologies.",
+  "description": "Design semantic topologies for decisions and metrics. Map source records to a shared glossary and choose evidence-backed paths across domains.",
   "author": {
     "name": "philngt",
     "url": "https://github.com/philngt"
@@ -16,6 +16,7 @@
     "knowledge-engineering",
     "agent-skills",
     "provenance",
-    "semantic-modeling"
+    "semantic-modeling",
+    "semantic-topology"
   ]
 }

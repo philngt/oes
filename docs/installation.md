@@ -80,19 +80,20 @@ Examples of supported workspace locations (confirm against your installed host v
 
 ## Using the skills
 
-Ask your agent to:
+Start with [ontology-select](../skills/ontology-select/SKILL.md) for a [topology decision](topology-strategy.md). Try this prompt with the [synthetic change records](../examples/sources/cross-domain.md).
 
-> Analyze these tickets and meeting notes, discover an ontology template, and keep each relationship traceable to evidence.
+> We need to decide which changes need a traceability review. Compare counting commits with measuring the share that explicitly declare work on a ticket. Which domains and keys does each view need? Show where a ticket mention falls short and what we would need to establish deployment.
 
-Or:
+For an existing model, ask a narrower question.
 
-> Analyze the service boundaries and Kafka events in this repository; model a software-system ontology, identify unsupported links, and verify your results.
+> Review the service boundaries and Kafka events in this repository. Identify unsupported links and check the source evidence.
 
 The 12 skills describe **procedures**. Their steps are not automatic shell commands, and installation alone will not crawl documents, access your accounts, or create a knowledge graph.
 
-For local deterministic checks:
+To try the planner and checks from a local checkout, run
 
 ```bash
+node bin/oes.mjs plan-topology examples/change-trace.topology.json --json
 npm test
 npm run validate
 ```

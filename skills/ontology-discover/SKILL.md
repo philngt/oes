@@ -13,15 +13,15 @@ Read [AGENTS.md](../../AGENTS.md), [architecture](../../docs/architecture.md), a
 
 - Domain purpose and explicit scope/non-goals
 - Versioned source inventory with allowed access
-- Five or more competency questions or questions to elicit
+- A decision and the question it depends on, or enough context to elicit them
 
 ## Procedure
 
 1. List authoritative and secondary sources, versions, owners and access constraints; label unknown sources rather than guessing.
 2. Extract a concept inventory with term, definition, synonym, negative example, tentative entity/relation classification and a pinpoint source locator.
 3. Separate *what the source says* from *what the analyst concludes*; record contradictions and ambiguous terms as unresolved claims.
-4. Formulate 5–10 competency questions that a typed knowledge graph must answer, and test each against representative evidence.
-5. Recommend domain boundaries and a handoff to ontology-select; do not choose storage technology yet.
+4. For each competency question, specify the decision owner, unit of analysis and scope. Test which parts representative evidence can answer and identify gaps.
+5. Pass candidate domain boundaries, source keys and unresolved terms to [ontology-select](../ontology-select/SKILL.md) for topology design.
 
 ## Deliverables
 

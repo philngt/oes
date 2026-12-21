@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — semantic topology strategy
+
+- Start with a decision and select the paths each semantic view needs using `ontology-select` and the [strategy guide](docs/topology-strategy.md).
+- Add optional `oes.topology/v1` briefs and `oes plan-topology` for template selection, path checks, projected glossaries, domain boundaries and row multiplication risks.
+- Include the synthetic release review and test its view rules against the existing cross-domain snapshot. `check-all` now checks bundled topology briefs alongside templates and graphs.
+
+Graph and template formats, plugin identities and version numbers are unchanged. Existing consumers need no migration.
+
 ## Unreleased — semantic foundation
 
 - Define the meaning of all 48 existing relations while retaining their names, endpoints and cardinalities.

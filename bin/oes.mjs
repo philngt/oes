@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve,join,dirname} from 'node:path';
 import {compileTemplate,validateTemplate,validateGraph,exportJSONLD,exportDOT} from '../lib/engine.mjs';
 import {validateEvidence} from '../lib/evidence.mjs';
+import {planTopology} from '../lib/topology.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const load=path=>JSON.parse(readFileSync(path,'utf8'));
 function registry(){
@@ -16,6 +17,7 @@ function registry(){
 }
 function usage(){
   console.log(`oes templates
+ oes plan-topology <brief.json> [--json]
  oes check-all [--warnings-as-errors] [--require-hash] [--json]
  oes check-template <id> [--json]
  oes compile-template <id> -o <path>
@@ -40,13 +42,30 @@ function parse(args){
   }
   return {options,positionals};
 }
-function emit(command,diagnostics,options,evidence){
+function printPlan({decision,views,revisitWhen}){
+  console.log(decision);
+  for(const view of views){
+    console.log(`\n${view.id} (${view.owner}) · ${view.question}`);
+    if(view.status==='deferred'){
+      console.log(`  Deferred — ${view.gap}`);
+      continue;
+    }
+    console.log(`  ${view.topology} · ${view.domains.join(' / ')} · ${view.template}@${view.templateVersion}`);
+    console.log(`  ${view.root}`+view.steps.map(s=>` —${s.relation}→ ${s.to}`).join(''));
+    const many=view.steps.filter(s=>s.fanOut).map(s=>s.relation);
+    if(many.length)console.log('  Check for repeated rows after '+many.join(', '));
+    console.log(`  ${view.grain}. ${view.rule}`);
+  }
+  console.log('\n'+revisitWhen);
+}
+function emit(command,diagnostics,options,evidence,plan){
   const passed=!diagnostics.some(d=>d.severity==='error'||(options['--warnings-as-errors']&&d.severity==='warning'));
-  const report={command,passed,diagnostics,...(evidence?{evidence}:{})};
+  const report={command,passed,diagnostics,...(evidence?{evidence}:{}),...(plan?{plan}:{})};
   if(options['--json'])console.log(JSON.stringify(report,null,2));
   else{
     for(const d of diagnostics)console.log(`${d.severity.toUpperCase()} ${d.code} ${d.path}: ${d.message}`);
     if(evidence)console.log(`Evidence: ${evidence.checked} checked, ${evidence.skipped} skipped`);
+    if(plan)printPlan(plan);
     console.log(passed?'OK':'FAILED');
   }
   return passed?0:1;
@@ -57,11 +76,22 @@ function run(){
   const cmd=args.shift(),{options:o,positionals:p}=parse(args),r=registry();
   const output=o['-o']||o['--output'];
   if(cmd==='templates'){console.log(Object.keys(r).filter(x=>x!=='core').sort().join('\n'));return 0;}
+  if(cmd==='plan-topology'){
+    if(p.length!==1)throw Error('Expected one topology brief path');
+    if(Object.keys(o).some(flag=>!['--json','--warnings-as-errors'].includes(flag)))throw Error('plan-topology accepts only --json and --warnings-as-errors');
+    const {diagnostics,plan}=planTopology(load(p[0]),r);
+    return emit(cmd,diagnostics,o,undefined,plan);
+  }
   if(cmd==='check-all'){
     if(p.length)throw Error('check-all takes no positional arguments');
     const diagnostics=[],evidence={checked:0,skipped:0};
     for(const id of Object.keys(r))diagnostics.push(...validateTemplate(compileTemplate(id,r)));
-    for(const file of readdirSync(join(ROOT,'examples')).filter(x=>x.endsWith('.graph.json'))){
+    const files=readdirSync(join(ROOT,'examples'));
+    for(const file of files.filter(x=>x.endsWith('.topology.json'))){
+      const result=planTopology(load(join(ROOT,'examples',file)),r);
+      for(const d of result.diagnostics)diagnostics.push({...d,path:`${file}:${d.path}`});
+    }
+    for(const file of files.filter(x=>x.endsWith('.graph.json'))){
       const graph=load(join(ROOT,'examples',file)),schema=compileTemplate(graph.template,r);
       const report=validateEvidence(graph,{sourceRoot:ROOT,requireHash:!!o['--require-hash']});
       for(const d of [...validateGraph(graph,schema),...report.diagnostics])diagnostics.push({...d,path:`${file}:${d.path}`});

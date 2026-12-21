@@ -2,7 +2,7 @@
   "name": "@philngt/ontology-engineering-skills",
   "version": "0.2.0",
   "private": true,
-  "description": "Reusable ontology engineering skills, composable templates and evidence-aware graph validation",
+  "description": "Design semantic topologies for decisions and metrics. Map source records to a shared glossary and choose evidence-backed paths across domains.",
   "type": "module",
   "engines": {
     "node": ">=20"

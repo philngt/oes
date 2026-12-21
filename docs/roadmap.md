@@ -1,7 +1,10 @@
 # Roadmap
 
+The next design question is which decision a team can make reliably with the available sources. Expand the vocabulary when a concrete view exposes a gap.
+
 ## Current foundation
 
+- [Topology planning](topology-strategy.md) for authored paths, including domain boundaries, source keys, relationship meanings, cardinality risks and deferred questions.
 - Shared evidence-first primitives and reusable typed relationship contracts.
 - Four domain templates, a shared agents vocabulary and one cross-domain composition.
 - Twelve agent skills with explicit inputs, procedures, quality gates and handoffs.
@@ -10,14 +13,16 @@
 - Described relation meanings, explicit identity/attribution/work bridges and a static cross-domain trace, with bounded competency-question tests. See [template contracts](template-contracts.md).
 - Narrow executable meeting/Git adapters and exact local evidence/hash checks.
 
-## P1 — next bounded outcome
+## P1 — test a change in topology
 
+- Compare two brief revisions and identify which views lose a path or change grain, identity, source authority or cardinality. Use a fixture where an unrelated view remains unchanged.
+- Let a view owner compare alternative paths for the same decision using explicit evidence requirements and counterexamples. Keep the trade-off reviewable.
 - Prove one feature's requirement → implementation → verification trace with explicit definition-versus-execution semantics. Add only the criterion/test-run or step-execution types needed for that question.
 - Preserve identity, assertion status and exact evidence through a versioned Product Graph mapping and a reviewable proposal with a base graph revision. No importer is shipped yet.
 - Add validator capabilities from failing fixtures: scoped identity keys, unknown-property warnings and temporal cardinality when the trace requires them. Define distinct-target counting, interval boundaries and assertion scope before implementation.
 - Keep template compatibility and migrations reviewable; do not rename relations or change required fields silently. The first manual plan is in [compatibility notes](semantic-foundation-compatibility.md).
 
-## P2 — advanced
+## P2 — downstream tools and integrations
 
 - CLI scaffolding, a general competency-query runner and complete DSL JSON Schema validation.
 - Additional source adapters, a human identity/conflict review queue and incremental re-extraction.
@@ -25,11 +30,13 @@
 - Query contracts and path trace explainability with access-control propagation.
 - SHACL shapes and RDF/OWL import/export mappings with formally documented semantics.
 - Rule-based inverse/transitive inference with provenance/explanation and confidence calibration.
-- Durable graph storage and temporal queries (including validity intervals).
+- Define what downstream storage and temporal queries must preserve, including evidence and validity intervals.
 - Domain-specific eval datasets and regression suites for extraction quality.
 
 ## Non-goals
 
+- Running a warehouse, metric service or production graph database.
+- Guessing joins, access rights or business definitions from column names.
 - Replacing a source-of-truth application database.
 - Automatically determining truth from LLM output.
 - Requiring every team to adopt a single ontology for every domain.

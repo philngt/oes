@@ -1,6 +1,6 @@
 # OES graphs as contextd inputs
 
-OES provides the **ontology and evidence layer** of the [contextd ecosystem](https://github.com/philngt/contextd). contextd consumes its validated graph artifacts to select relevant workspace documents and deliver context with traceable evidence to agents.
+OES designs the [semantic topology](topology-strategy.md) and checks the evidence graph for a chosen scope. [contextd](https://github.com/philngt/contextd) consumes the graph to select relevant workspace documents and deliver context with traceable evidence to agents. Topology briefs and plans stay with the design review. The contextd integration still takes the graph alone.
 
 The handoff is a local `oes.graph/v1` JSON file. OES defines and checks the ontology, graph structure and source excerpts. contextd owns workspace isolation, task matching, document priority, context budgets and agent adapters. Both projects remain usable independently.
 
