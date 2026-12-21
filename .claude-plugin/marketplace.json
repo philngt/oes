@@ -1,6 +1,6 @@
 {
   "name": "oes",
-  "description": "Ontology Engineering Skills: composable, evidence-first semantic modeling for coding and research agents.",
+  "description": "Ontology Engineering Skills for choosing domain boundaries and semantic paths from sources to views.",
   "owner": {
     "name": "philngt",
     "url": "https://github.com/philngt"
@@ -12,7 +12,7 @@
         "source": "github",
         "repo": "philngt/oes"
       },
-      "description": "Reusable evidence-first skills for discovering, modeling, validating, composing, and evolving domain ontologies.",
+      "description": "Discover how people will use the data, examine available sources and recommend a semantic topology for each decision.",
       "category": "development",
       "license": "MIT"
     }

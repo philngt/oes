@@ -36,7 +36,7 @@ test('three host manifests preserve one canonical skill tree', () => {
     assert.equal(manifest.repository, repo);
     assert.ok(manifest.description.length >= 40);
   }
-  assert.equal(skillDirs.length, 12);
+  assert.equal(skillDirs.length, 13);
   assert.ok(existsSync(join(root, antigravity.logo)));
   assert.match(read(antigravity.logo), /<svg\b/);
   assert.equal(json('package.json').version, version);
@@ -57,7 +57,18 @@ test('Claude and Codex marketplaces register the same plugin at the correct root
   assert.equal(x.plugins[0].policy.installation, 'AVAILABLE');
 });
 
-test('all twelve agent skills expose valid matching frontmatter and local references', () => {
+test('deep discovery delegates to a bundled read-only respondent', () => {
+  assert.ok(skillDirs.includes('ontology-interviewee'));
+  const interviewer = read('skills/ontology-discover/SKILL.md');
+  assert.match(interviewer, /\/ontology-discover deep/);
+  assert.match(interviewer, /\.\.\/ontology-interviewee\/SKILL\.md/);
+  const respondent = read('skills/ontology-interviewee/SKILL.md');
+  assert.match(respondent, /read-only/);
+  assert.match(respondent, /oes\.answers\/v1/);
+  assert.match(read('skills/README.md'), /ontology-interviewee\/SKILL\.md/);
+});
+
+test('all agent skills expose valid matching frontmatter and local references', () => {
   for (const id of skillDirs) {
     const location = join(root, 'skills', id, 'SKILL.md');
     const body = readFileSync(location, 'utf8');

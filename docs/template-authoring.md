@@ -2,7 +2,7 @@
 
 ## 1. Start with competency questions
 
-Write 5–10 concrete questions the domain model must answer. Examples: "Which decision introduced this configuration?" or "Which actor approved this step?"
+Start from a [topology decision](topology-strategy.md). Write the questions the domain model must answer, such as “Which decision introduced this configuration?” or “Which actor approved this step?”
 
 Determine the minimum entity types and relations required. Prefer domain vocabulary over infrastructure jargon.
 

@@ -1,7 +1,14 @@
 # Skill index
 
-- [ontology-discover](ontology-discover/SKILL.md) — Discover candidate concepts, relations and competency questions from a bounded domain or evidence corpus.
-- [ontology-select](ontology-select/SKILL.md) — Choose and safely compose ontology domain templates using competency questions, not file formats alone.
+Start with a goal in the user's own words. [Discover the need](ontology-discover/SKILL.md) by inspecting authorized sources and eliciting only the decisions that remain unclear. Then [recommend a topology](ontology-select/SKILL.md) by comparing the paths those sources can support. A user can start without a schema, a join plan or a graph.
+
+See [discovery from available data](../docs/topology-discovery.md) and the [topology strategy](../docs/topology-strategy.md) for worked examples.
+
+For [deep first-time initialization](../docs/deep-init.md), invoke `/ontology-discover deep` or ask the host to run deep discovery. The interviewer delegates evidence questions to a read-only respondent when the host supports separate agents. It surfaces unresolved decisions for human review.
+
+- [ontology-discover](ontology-discover/SKILL.md) — Investigate the intended use, available records and gaps that change the answer.
+- [ontology-interviewee](ontology-interviewee/SKILL.md) — Answer interview questions from authorized sources with citations and flag uncertainty or conflicting records.
+- [ontology-select](ontology-select/SKILL.md) — Propose a topology, compare alternatives and explain each bridge or deferred question.
 - [ontology-model](ontology-model/SKILL.md) — Design typed entities, relations, direction, domain/range and cardinality for a reusable ontology template.
 - [ontology-align](ontology-align/SKILL.md) — Reconcile synonyms, homonyms and cross-domain identities without silent semantic merges.
 - [ontology-extract](ontology-extract/SKILL.md) — Extract evidence-linked candidate nodes and relation assertions from raw conversations, code or workflow sources.

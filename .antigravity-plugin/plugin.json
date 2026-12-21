@@ -3,10 +3,10 @@
   "name": "ontology-engineering-skills",
   "displayName": "Ontology Engineering Skills",
   "version": "0.2.0",
-  "description": "Reusable evidence-first skills for discovering, modeling, validating, composing, and evolving domain ontologies.",
+  "description": "Discover how people will use the data, examine available sources and recommend a semantic topology for each decision.",
   "logo": "assets/oes-icon.svg",
   "suggestedPrompts": [
-    "Design an evidence-first ontology for these meeting notes and tickets.",
+    "Initialize OES in deep mode. Have a second agent answer from the approved notes and test the impact of missing sources.",
     "Model a repository's services, APIs, events and dependencies as a software ontology.",
     "Connect workflow decisions to source code changes with traceable evidence."
   ],
@@ -22,6 +22,7 @@
     "knowledge",
     "semantic",
     "engineering",
-    "skills"
+    "skills",
+    "semantic-topology"
   ]
 }

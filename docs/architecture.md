@@ -1,12 +1,28 @@
 # Architecture and boundaries
 
-## Thesis
+## The design decision
 
-Ontology templates are versioned semantic contracts. Source adapters discover candidate instances. An evidence layer distinguishes assertions from verified state. A deterministic verifier guards contract compliance. Skills orchestrate the human/agent workflow.
+OES sits between source systems and semantic views. A source owner can say which records exist. A view owner can say what one result represents and how a metric should be calculated. OES helps them choose a shared vocabulary and the directed paths that connect those records to that result.
 
-This is **not** a single giant ontology. Each template defines a bounded domain and composes shared definitions only when their semantics truly match.
+Start with [usage and data discovery](topology-discovery.md). The agent interprets the goal, examines authorized sources and elicits consequential missing details. OES proposes paths by matching the intended unit of analysis and required facts against the available keys and observations. A [topology brief](topology-strategy.md) captures the resulting design once its ontology terms are defined. Keep views independent unless a question demands a cross-domain path. Defer the question if a necessary link lacks support.
 
-## Layers
+## Design and execution
+
+| Artifact | Job | Boundary |
+| --- | --- | --- |
+| [Deep initialization](deep-init.md) | Separate interviewer and respondent roles, verify citations, rerun affected views without each selected source | The `oes.initialization/v1` baseline requires review. Hypotheses, conflicts and unknown answers stay open |
+| `oes.needs/v1` | Capture decisions, questions, grain and required values | The agent elicits the intended use in ordinary language |
+| `oes.inventory/v1` | Describe scoped identities, fields, declared references and sample rows | The agent inspects authorized snapshots and records what they cover |
+| `recommend-topology` | Profile the samples and propose a topology with alternatives and next questions | A recommendation needs semantic review before adoption |
+| `oes.topology/v1` brief | Express the proposed paths, view grain, owners and unanswered questions | Can be written before records are available |
+| `oes/v1` template | Define terms, compatible endpoints, direction and cardinality | May include vocabulary outside the view |
+| `plan-topology` output | Select a covering template and show each view's glossary, path, domain crossings and potential row multiplication | Checks declared structure. The reviewer judges relevance and evidence requirements |
+| `oes.graph/v1` snapshot | Represent actual records and the assertions made about them | Each assertion follows the [evidence policy](evidence-policy.md) |
+| Semantic view | Use the agreed grain, scope, filters and aggregation in a downstream product | The consumer implements access control and tests the results |
+
+The [planner](../lib/topology.mjs) uses the same template compiler and subtype rules as the graph validator. It does not project instance data, generate SQL or grant access. Existing graph checks and exports work without a topology brief. The [contextd handoff](contextd-integration.md) remains a local graph file.
+
+## Building an evidence graph when needed
 
 | Layer | Responsibility | Owns |
 | --- | --- | --- |
@@ -51,7 +67,7 @@ Cardinality currently counts assertion edges across the whole supplied graph, in
 
 ## Templates versus runtime
 
-Agent Skills are prompt-level procedures under `skills/*/SKILL.md`. Template manifests are JSON schema-like contracts. The reference engine executes **only** the constraints documented in README. It is not an RDF store or OWL interpreter.
+Agent Skills are prompt-level procedures under `skills/*/SKILL.md`. Template manifests are JSON schema-like contracts. The reference engine checks the rules described in the [template authoring guide](template-authoring.md). It is not an RDF store or OWL interpreter.
 
 `export-jsonld` encodes each edge as a RelationAssertion node, preserving provenance. It does not claim RDF schema equivalence, SHACL compliance or semantic entailment.
 

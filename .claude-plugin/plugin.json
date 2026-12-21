@@ -1,7 +1,7 @@
 {
   "name": "ontology-engineering-skills",
   "version": "0.2.0",
-  "description": "Reusable evidence-first skills for discovering, modeling, validating, composing, and evolving domain ontologies.",
+  "description": "Discover how people will use the data, examine available sources and recommend a semantic topology for each decision.",
   "author": {
     "name": "philngt",
     "url": "https://github.com/philngt"
@@ -13,6 +13,7 @@
     "ontology",
     "semantics",
     "knowledge-graph",
-    "skills"
+    "skills",
+    "semantic-topology"
   ]
 }

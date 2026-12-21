@@ -1,0 +1,30 @@
+{
+  "apiVersion": "oes.needs/v1",
+  "decision": "Reconcile orders at month end and decide which product breakdowns the shop can publish.",
+  "needs": [
+    {
+      "id": "retained-by-order",
+      "owner": "Finance",
+      "question": "How much did we retain per paid order after settled refunds?",
+      "subject": "Order",
+      "requires": {"paidAmount": "sum", "settledRefundAmount": "sum"},
+      "rule": "Subtract settled refunds from payments within the same currency at month end. Preserve every order."
+    },
+    {
+      "id": "units-by-sku",
+      "owner": "Merchandising",
+      "question": "How many units did we sell by SKU?",
+      "subject": "OrderLine",
+      "requires": {"sku": "lookup", "units": "sum"},
+      "rule": "Group paid lines by SKU within the month."
+    },
+    {
+      "id": "refunds-by-sku",
+      "owner": "Finance",
+      "question": "How much of the settled refund should each SKU absorb?",
+      "subject": "OrderLine",
+      "requires": {"sku": "lookup", "settledRefundAmount": "sum"},
+      "rule": "Each amount can be allocated only once."
+    }
+  ]
+}

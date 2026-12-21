@@ -11,15 +11,15 @@ Read [AGENTS.md](../../AGENTS.md), [architecture](../../docs/architecture.md), a
 
 ## Required inputs
 
-- Approved competency questions and graph schema
+- Approved competency questions, graph schema and any [topology plan](../../docs/topology-strategy.md) for the semantic view
 - Validated node/edge examples
 - Access-control and provenance requirements
 
 ## Procedure
 
-1. State each query's root entities, traversal relations, filters, time scope and maximum depth.
+1. Confirm the grain, filters, time scope and aggregation rule with the view owner. State the root entities, allowed traversal paths and maximum depth. Send new cross-domain paths to `ontology-select` for review.
 2. Return explanation paths with edge IDs, assertionStatus, evidence references and source versions; label hypotheses separately.
-3. Specify deduplication, pagination, stale-source handling, tenancy isolation and unresolved-result behavior.
+3. Test the counting rule with a root that has two matches and one that has none. Distinguish missing evidence from a measured zero. Specify pagination, stale-source handling and tenancy isolation.
 4. Use JSON graph traversal contracts first. Add SPARQL/Cypher only when a real backend and mapping exist.
 5. Prepare golden query results and ensure that inferences are never silently presented as explicit facts.
 

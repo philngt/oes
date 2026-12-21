@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/philngt/oes  
 **License:** [MIT](../LICENSE)  
-**Package:** `ontology-engineering-skills` (12 reusable skills; no MCP server or background hooks)
+**Package:** `ontology-engineering-skills` (13 reusable skills; no MCP server or background hooks)
 
 This repository doubles as a multi-host agent plugin: **one canonical `skills/` directory**, with host-specific manifests pointing to the same content. Installing the plugin does not install an external service or give it special network privileges.
 
@@ -80,19 +80,23 @@ Examples of supported workspace locations (confirm against your installed host v
 
 ## Using the skills
 
-Ask your agent to:
+Start with [ontology-discover](../skills/ontology-discover/SKILL.md) to investigate a goal and [ontology-select](../skills/ontology-select/SKILL.md) to recommend a topology. See [usage and data discovery](topology-discovery.md). Try this prompt with the [synthetic change records](../examples/sources/cross-domain.md).
 
-> Analyze these tickets and meeting notes, discover an ontology template, and keep each relationship traceable to evidence.
+> We need to decide which changes need a traceability review. Compare counting commits with measuring the share that explicitly declare work on a ticket. Which domains and keys does each view need? Show where a ticket mention falls short and what we would need to establish deployment.
 
-Or:
+For an existing model, ask a narrower question.
 
-> Analyze the service boundaries and Kafka events in this repository; model a software-system ontology, identify unsupported links, and verify your results.
+> Review the service boundaries and Kafka events in this repository. Identify unsupported links and check the source evidence.
 
-The 12 skills describe **procedures**. Their steps are not automatic shell commands, and installation alone will not crawl documents, access your accounts, or create a knowledge graph.
+For first setup, ask the host to run `/ontology-discover deep` with a read-only [interview respondent](../skills/ontology-interviewee/SKILL.md). See [deep initialization](deep-init.md) for native delegation, replay and a local adapter.
 
-For local deterministic checks:
+The 13 skills describe **procedures**. Their steps are not automatic shell commands, and installation alone will not crawl documents, access your accounts, or create a knowledge graph.
+
+To try the planner and checks from a local checkout, run
 
 ```bash
+node bin/oes.mjs recommend-topology examples/shop.needs.json examples/shop.inventory.json --json
+node bin/oes.mjs plan-topology examples/change-trace.topology.json --json
 npm test
 npm run validate
 ```

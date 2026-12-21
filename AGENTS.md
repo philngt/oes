@@ -1,10 +1,10 @@
 # Agent operating contract
 
-Purpose: create and maintain reusable ontology engineering skills and domain templates with explicit evidence and testable semantics.
+Help domain owners choose a semantic topology for a decision. Keep the glossary, source mappings, evidence and view rules explicit and testable.
 
 ## Before changing anything
 1. Read README.md, docs/architecture.md and docs/evidence-policy.md.
-2. Determine whether the task is a *schema change*, *extraction*, *instance update*, *validation*, or *export*. Use the corresponding skills, not every skill.
+2. Determine whether the task is a *topology decision*, *schema change*, *extraction*, *instance update*, *validation*, or *export*. Use the corresponding skills, not every skill.
 3. Never assume external files, code, meetings or tickets are authoritative without a verifiable source reference.
 4. Do not ingest private or regulated information into examples. Use synthetic fixtures.
 
@@ -29,6 +29,8 @@ npm run demo
 Add or update tests and synthetic fixtures for new semantics. When introducing a breaking change, record a migration and version bump.
 
 ## Skill routing
+- For first-time deep analysis, use ontology-discover in deep mode and delegate to ontology-interviewee with read-only evidence access. Follow [deep initialization](docs/deep-init.md). Use only operator-configured adapters. Preserve unresolved decisions.
+- For topology requests, start with ontology-discover and [usage and data discovery](docs/topology-discovery.md). Examine authorized sources, clarify decisions that affect the answer, then use ontology-select to propose alternatives. Do not ask users to design the paths. Use the [strategy guide](docs/topology-strategy.md) to check a proposed design when the vocabulary exists.
 - Ambiguous concepts: ontology-discover, ontology-select, ontology-model.
 - Conflicting terms: ontology-align.
 - Source content: ontology-extract, ontology-resolve, ontology-link.

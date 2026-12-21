@@ -1,0 +1,44 @@
+{
+  "apiVersion": "oes.inventory/v1",
+  "sources": [
+    {
+      "id": "orders",
+      "concept": "Order",
+      "domain": "Sales",
+      "source": "synthetic.shop.paid_orders@month-end-v1",
+      "key": ["tenant_id", "order_id"],
+      "fields": {"paidAmount": "paid_amount"},
+      "rows": [
+        {"tenant_id": 1, "order_id": 42, "paid_amount": 100},
+        {"tenant_id": 2, "order_id": 42, "paid_amount": 60}
+      ]
+    },
+    {
+      "id": "lines",
+      "concept": "OrderLine",
+      "domain": "Sales",
+      "source": "synthetic.shop.paid_lines@month-end-v1",
+      "key": ["tenant_id", "order_id", "line_id"],
+      "fields": {"sku": "sku", "units": "quantity"},
+      "references": [{"to": "orders", "columns": ["tenant_id", "order_id"]}],
+      "rows": [
+        {"tenant_id": 1, "order_id": 42, "line_id": 1, "sku": "A", "quantity": 1},
+        {"tenant_id": 1, "order_id": 42, "line_id": 2, "sku": "B", "quantity": 3},
+        {"tenant_id": 2, "order_id": 42, "line_id": 1, "sku": "A", "quantity": 2}
+      ]
+    },
+    {
+      "id": "refunds",
+      "concept": "Refund",
+      "domain": "Finance",
+      "source": "synthetic.shop.settled_refunds@month-end-v1",
+      "key": ["tenant_id", "refund_id"],
+      "fields": {"settledRefundAmount": "amount"},
+      "references": [{"to": "orders", "columns": ["tenant_id", "order_id"]}],
+      "rows": [
+        {"tenant_id": 1, "refund_id": 7, "order_id": 42, "amount": 10},
+        {"tenant_id": 1, "refund_id": 8, "order_id": 42, "amount": 5}
+      ]
+    }
+  ]
+}
