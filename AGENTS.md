@@ -29,7 +29,7 @@ npm run demo
 Add or update tests and synthetic fixtures for new semantics. When introducing a breaking change, record a migration and version bump.
 
 ## Skill routing
-- Topology decisions use ontology-select and [the strategy guide](docs/topology-strategy.md). Start from the decision, view grain and authorized sources. Name every required bridge and gap. A plan can stand alone without extracting a graph.
+- For topology requests, start with ontology-discover and [usage and data discovery](docs/topology-discovery.md). Examine authorized sources, clarify decisions that affect the answer, then use ontology-select to propose alternatives. Do not ask users to design the paths. Use the [strategy guide](docs/topology-strategy.md) to check a proposed design when the vocabulary exists.
 - Ambiguous concepts: ontology-discover, ontology-select, ontology-model.
 - Conflicting terms: ontology-align.
 - Source content: ontology-extract, ontology-resolve, ontology-link.

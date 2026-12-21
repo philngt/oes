@@ -2,7 +2,8 @@
 
 ## Unreleased — semantic topology strategy
 
-- Start with a decision and select the paths each semantic view needs using `ontology-select` and the [strategy guide](docs/topology-strategy.md).
+- Investigate the intended use and the available data with `ontology-discover`. Use `ontology-select` to generate and compare designs before writing a topology brief.
+- Add [recommend-topology](docs/topology-discovery.md) for structured usage needs and local tabular samples. Profile scoped keys, evaluate paths and propose only the connections each decision needs. Surface ties, rejected alternatives and missing evidence.
 - Add optional `oes.topology/v1` briefs and `oes plan-topology` for template selection, path checks, projected glossaries, domain boundaries and row multiplication risks.
 - Include the synthetic release review and test its view rules against the existing cross-domain snapshot. `check-all` now checks bundled topology briefs alongside templates and graphs.
 

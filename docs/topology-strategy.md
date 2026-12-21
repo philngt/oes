@@ -4,6 +4,8 @@
 
 A topology decision can precede data access. A team can agree that a task assignment needs a stable person ID while it still lacks permission to read the directory. Record that gap before publishing a view.
 
+If you have a goal and available data, start with [discovery and recommendation](topology-discovery.md). Use this guide to evaluate the proposed topology and check its paths against registered ontology terms.
+
 ## Start at the view and work back to the sources
 
 1. **State the decision.** Who acts on the answer? Which distinction would change that action? Write one question and one misleading answer the design must prevent.
@@ -35,7 +37,7 @@ The Finance view needs the Order–Refund connection. Joining both child tables 
 
 A new request for **retained amount by SKU** changes the decision. The order-level refund has no line allocation. Defer that view until Finance supplies a reviewed allocation rule or a refund-to-line record. A shorter path through the order ID cannot establish that allocation.
 
-This is a design exercise. To run it in the CLI, first [define the retail vocabulary](template-authoring.md) and its evidence rules in your own registry. The executable example below uses the bundled templates.
+The [shop example](topology-discovery.md) runs this discovery against tabular samples without a template. To validate a subsequent ontology brief, [define the retail vocabulary](template-authoring.md) and its evidence rules in your own registry. The release example below uses the bundled templates.
 
 ## Run a release review
 

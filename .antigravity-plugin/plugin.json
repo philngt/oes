@@ -3,10 +3,10 @@
   "name": "ontology-engineering-skills",
   "displayName": "Ontology Engineering Skills",
   "version": "0.2.0",
-  "description": "Design semantic topologies for decisions and metrics. Map source records to a shared glossary and choose evidence-backed paths across domains.",
+  "description": "Discover how people will use the data, examine available sources and recommend a semantic topology for each decision.",
   "logo": "assets/oes-icon.svg",
   "suggestedPrompts": [
-    "Choose a semantic topology for ticket coverage. Explain which joins need evidence and how to avoid counting commits twice.",
+    "Investigate our returns data, clarify how we will use it and recommend the topology that fits.",
     "Model a repository's services, APIs, events and dependencies as a software ontology.",
     "Connect workflow decisions to source code changes with traceable evidence."
   ],

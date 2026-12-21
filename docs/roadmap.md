@@ -4,6 +4,7 @@ The next design question is which decision a team can make reliably with the ava
 
 ## Current foundation
 
+- [Topology discovery](topology-discovery.md) from usage questions and tabular samples, including key coverage, candidate comparison, ambiguous choices and missing evidence.
 - [Topology planning](topology-strategy.md) for authored paths, including domain boundaries, source keys, relationship meanings, cardinality risks and deferred questions.
 - Shared evidence-first primitives and reusable typed relationship contracts.
 - Four domain templates, a shared agents vocabulary and one cross-domain composition.
@@ -16,7 +17,7 @@ The next design question is which decision a team can make reliably with the ava
 ## P1 — test a change in topology
 
 - Compare two brief revisions and identify which views lose a path or change grain, identity, source authority or cardinality. Use a fixture where an unrelated view remains unchanged.
-- Let a view owner compare alternative paths for the same decision using explicit evidence requirements and counterexamples. Keep the trade-off reviewable.
+- Extend the tabular comparison with reviewed source freshness requirements and time-scoped coverage. Test how a stale source changes the recommendation.
 - Prove one feature's requirement → implementation → verification trace with explicit definition-versus-execution semantics. Add only the criterion/test-run or step-execution types needed for that question.
 - Preserve identity, assertion status and exact evidence through a versioned Product Graph mapping and a reviewable proposal with a base graph revision. No importer is shipped yet.
 - Add validator capabilities from failing fixtures: scoped identity keys, unknown-property warnings and temporal cardinality when the trace requires them. Define distinct-target counting, interval boundaries and assertion scope before implementation.

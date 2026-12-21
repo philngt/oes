@@ -4,12 +4,15 @@
 
 OES sits between source systems and semantic views. A source owner can say which records exist. A view owner can say what one result represents and how a metric should be calculated. OES helps them choose a shared vocabulary and the directed paths that connect those records to that result.
 
-A [topology brief](topology-strategy.md) starts with one decision and its questions. Domain owners supply scoped keys, authorized sources and acceptable evidence for each relation. Keep views independent unless a question demands a cross-domain path. Defer the question if a necessary link lacks support.
+Start with [usage and data discovery](topology-discovery.md). The agent interprets the goal, examines authorized sources and elicits consequential missing details. OES proposes paths by matching the intended unit of analysis and required facts against the available keys and observations. A [topology brief](topology-strategy.md) captures the resulting design once its ontology terms are defined. Keep views independent unless a question demands a cross-domain path. Defer the question if a necessary link lacks support.
 
 ## Design and execution
 
 | Artifact | Job | Boundary |
 | --- | --- | --- |
+| `oes.needs/v1` | Capture decisions, questions, grain and required values | The agent elicits the intended use in ordinary language |
+| `oes.inventory/v1` | Describe scoped identities, fields, declared references and sample rows | The agent inspects authorized snapshots and records what they cover |
+| `recommend-topology` | Profile the samples and propose a topology with alternatives and next questions | A recommendation needs semantic review before adoption |
 | `oes.topology/v1` brief | Express the proposed paths, view grain, owners and unanswered questions | Can be written before records are available |
 | `oes/v1` template | Define terms, compatible endpoints, direction and cardinality | May include vocabulary outside the view |
 | `plan-topology` output | Select a covering template and show each view's glossary, path, domain crossings and potential row multiplication | Checks declared structure. The reviewer judges relevance and evidence requirements |

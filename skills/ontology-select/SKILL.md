@@ -1,49 +1,47 @@
 ---
 name: ontology-select
-description: Design a semantic topology for a decision or metric. Choose bounded domains, source mappings, glossary terms and justified bridges for each semantic view.
+description: Recommend a semantic topology from usage needs and available evidence. Generate alternatives, test their paths and explain which domains to connect or keep separate.
 ---
 
 # ontology-select
 
-Use this skill when deciding what to connect, what to keep separate or how a new question changes an existing topology. Read the [topology strategy](../../docs/topology-strategy.md) and [template contracts](../../docs/template-contracts.md).
+Given a goal and available sources, **propose the topology yourself**. If the goal is vague or the sources have yet to be examined, use [ontology-discover](../ontology-discover/SKILL.md). Ask the user about decisions and business rules. Derive the technical paths, keys and domain boundaries from the evidence.
 
-Read [AGENTS.md](../../AGENTS.md), [architecture](../../docs/architecture.md), and the [evidence policy](../../docs/evidence-policy.md) before mutating a graph.
+Read the [discovery guide](../../docs/topology-discovery.md), [topology strategy](../../docs/topology-strategy.md) and [template contracts](../../docs/template-contracts.md). Follow [AGENTS.md](../../AGENTS.md), the [architecture](../../docs/architecture.md) and the [evidence policy](../../docs/evidence-policy.md) before changing a graph.
 
-## Start with the decision
+## Generate alternatives
 
-1. Name the decision, its owner and the question that could change it. Ask what one result represents (the grain), which records and time window count, and what an unknown answer means.
-2. Inventory authorized sources, versions, owners and stable keys. The warehouse or source system owns the records. Use `ontology-discover` if their meaning is unclear.
-3. Map source fields to the OES glossary. Give each concept a definition, an identity rule and a counterexample. The semantic view owner agrees on filters, aggregation and the meaning of the result.
+1. For each question write the expected result, unit of analysis, population, time window, owner and decision it serves. Map its measures and dimensions to the terms and records that could support them.
+2. Work from both ends. Identify the records the answer requires, then trace the available keys, declarations and evidence from the sources. Check the identity scope and meaning at each step. A common label or a shared ancestor cannot establish attribution.
+3. Start with the simplest viable design. Compare other plausible sources or paths when available. Keep local views independent where possible. If several questions need the same relationship, reuse its definition only when identity, meaning, time and access scope agree.
 
-## Compare alternatives for each question
+For tabular samples with declared keys, prepare the needs and inventory from the investigation. Try the bundled example from the repository root and repeat with the authorized inputs.
+
+```sh
+node bin/oes.mjs recommend-topology examples/shop.needs.json examples/shop.inventory.json --json
+```
+
+For documents, code or events, compare candidates using explicit references and source locators. Never invent a relationship to produce a complete answer.
+
+## Choose and explain
 
 | Choice | When it fits | Example |
 | --- | --- | --- |
 | Bounded | One domain answers the question. | Count distinct commits in a snapshot. |
-| Independent | Several views can answer their questions separately. | Show commit counts and open task counts side by side. |
-| Bridged | One answer requires a specific relationship across domains. | Count commits that explicitly declare implementation of a ticket via `implementsTicket`. |
-| Deferred | Meaning, identity, access or evidence is missing. | A ticket mention cannot establish deployment. Request an authorized deployment record and a link to the deployed revision. |
+| Independent | Each view can answer its question locally. | Show commit and task counts side by side. |
+| Bridged | A result depends on a supported cross-domain relation. | Measure commits declaring ticket implementation. |
+| Deferred | Evidence, identity, permission or meaning is unresolved. | Deployment requires an observation of the deployed revision. |
 
-Trace each proposed path from its root type. For each step record direction, cardinality, the evidence required and the question that fails if the step is removed. Drop unnecessary steps. Check whether one root could appear multiple times and agree on a counting rule with the view owner.
+Reject candidates that lose required records, cross access boundaries, use stale data or change the intended meaning. Test a missing match, two matches and a misleading match. Check whether aggregating before a join preserves the desired grain. Among viable candidates favor stronger evidence, better coverage and fewer unnecessary dependencies. Remove each proposed bridge in turn and name the answer that would become impossible.
 
-Prefer existing template definitions. Compare meanings, endpoints, inverse declarations and cardinality before composing through `extends`. Keep domain-specific terms out of `core`. Resolve homonyms with `ontology-align` and route missing definitions to `ontology-model`. Shared vocabulary alone never establishes a link between records.
+Return the recommended topology in the user's language. Show the source mappings, identity rules, directed relations, cardinalities, affected views and evidence. Explain why the strongest alternative falls short and what would reopen the decision. Where alternatives hinge on a missing rule, give the next specific question and its consequence. For example, “Does Finance have an approved way to allocate an order refund to each line? Without it we can report the order total only.”
 
-## Produce a reviewable plan
+## Validate the proposed ontology
 
-Use the [synthetic brief](../../examples/change-trace.topology.json) as a starting point.
+Where registered terms exist, translate the chosen paths into a [topology brief](../../examples/change-trace.topology.json). Record each link's basis and keep deferred questions explicit. Run the template check on the resulting brief. The bundled example uses a release review.
 
-- Record `decision` and `revisitWhen`. For each concept give its domain, source and scoped key. For each link name its endpoints and the basis for accepting it.
-- Give each view an ID, owner and question. Supply a root, ordered path of relation names, grain and rule. An empty path is sufficient for a root-only inventory.
-- For a deferred question, give the view a `gap` in place of the root, path, grain and rule. State what evidence would let the owner resume.
-
-From the repository root, run the example and then repeat with your authored brief.
-
-```bash
+```sh
 node bin/oes.mjs plan-topology examples/change-trace.topology.json --json
 ```
 
-The planner selects covering templates for the paths you supplied. It cannot infer the intended path, inspect records or compute a metric. A covering template can expose more terms than the view needs.
-
-Return the brief and plan with a short selection rationale. Explain the rejected alternative, excluded domains, compatibility risks and what would trigger another review. For a deferred question, name the missing evidence and who can resolve it. Keep the answer unknown until then.
-
-Stop here for a strategy request. For implementation, hand the reviewed scope to `ontology-query` for a view contract. If instances are needed, extract and link only authorized records, then use `ontology-verify` to check graph structure and source integrity. Review real-world outcomes separately.
+Check each path against the template meanings and endpoint direction. A passing plan establishes structural compatibility only. Route missing definitions to `ontology-model` and conflicting meanings to `ontology-align`. A strategy review can finish with the recommendation and gaps. For implementation, hand reviewed view rules to `ontology-query` and evidence graphs to `ontology-verify`.

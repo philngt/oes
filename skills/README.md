@@ -1,9 +1,11 @@
 # Skill index
 
-Start with [ontology-select](ontology-select/SKILL.md) when the question is **which domains should connect, and why?** Bring the decision, an example question and the permitted sources. Follow the [topology strategy](../docs/topology-strategy.md) to map source records to a shared glossary and the paths each semantic view needs. A design review can end here, before extracting a single record.
+Start with a goal in the user's own words. [Discover the need](ontology-discover/SKILL.md) by inspecting authorized sources and eliciting only the decisions that remain unclear. Then [recommend a topology](ontology-select/SKILL.md) by comparing the paths those sources can support. A user can start without a schema, a join plan or a graph.
 
-- [ontology-select](ontology-select/SKILL.md) — Choose domain boundaries, justify each bridge and record which questions must wait for evidence.
-- [ontology-discover](ontology-discover/SKILL.md) — Discover candidate concepts, relations and competency questions from a bounded domain or evidence corpus.
+See [discovery from available data](../docs/topology-discovery.md) and the [topology strategy](../docs/topology-strategy.md) for worked examples.
+
+- [ontology-discover](ontology-discover/SKILL.md) — Investigate the intended use, available records and gaps that change the answer.
+- [ontology-select](ontology-select/SKILL.md) — Propose a topology, compare alternatives and explain each bridge or deferred question.
 - [ontology-model](ontology-model/SKILL.md) — Design typed entities, relations, direction, domain/range and cardinality for a reusable ontology template.
 - [ontology-align](ontology-align/SKILL.md) — Reconcile synonyms, homonyms and cross-domain identities without silent semantic merges.
 - [ontology-extract](ontology-extract/SKILL.md) — Extract evidence-linked candidate nodes and relation assertions from raw conversations, code or workflow sources.

@@ -2,7 +2,31 @@
 
 **OES is the strategy layer for choosing a semantic topology between source records and the views people use to make decisions.** It helps a team agree on what each concept means, where its identity comes from and which relationships a particular question needs.
 
-A warehouse can tell you that a commit mentions a ticket. Should that commit count toward implementation coverage? Which record identifies the person responsible? What would prove that the change reached production? Each question needs a different path through the same data.
+**Start with a need and the data you already have.** An agent investigates how the result will be used, examines authorized samples and asks about the decisions that remain unclear. OES then proposes which domains to connect, which paths to keep separate and what evidence is missing. You can begin with a question in your own words.
+
+## From a request to a topology
+
+> “We need a report on returns before month end.”
+
+Does Finance want to reconcile payments, or does Merchandising want to identify products that come back? The records show which order a refund belongs to. They say nothing about which product was returned. That difference changes the proposed design.
+
+| What the team needs | What OES finds | Recommendation |
+| --- | --- | --- |
+| Retained amount by order | Two refunds reference the same order. Order IDs repeat across tenants. | Connect Sales and Finance on tenant plus order ID. Total refunds per order first. |
+| Units sold by SKU | Paid lines already contain SKU and quantity. | Keep this view within Sales. |
+| Refund amount by SKU | Refunds only identify orders. Joining two lines with two refunds produces four combinations. | Defer attribution and ask Finance for a line allocation record or rule. |
+
+Try the [usage needs](examples/shop.needs.json) against the [sample inventory](examples/shop.inventory.json) with Node.js 20+.
+
+```sh
+git clone https://github.com/philngt/oes.git
+cd oes
+node bin/oes.mjs recommend-topology examples/shop.needs.json examples/shop.inventory.json
+```
+
+Add `--json` to see the proposed topology, key coverage, alternatives and rejected paths. The agent prepares the two inputs from the conversation and available sources. The CLI profiles local samples and searches declared references. It needs no prewritten path, template or graph. It does not interpret free text or access a live database.
+
+**[How discovery works](docs/topology-discovery.md)** · [Elicit the need](skills/ontology-discover/SKILL.md) · [Choose a topology](skills/ontology-select/SKILL.md)
 
 ## Where OES fits
 
@@ -44,13 +68,11 @@ flowchart BT
 
 **Start with the decision.** Work back from a question to the smallest set of concepts and links that can support its answer. Keep independent questions separate. Add a bridge only when removing it would change what can be answered. Leave a question open when the necessary evidence is missing.
 
-## Try it on one snapshot
+## Validate a proposed design against an ontology
 
-With Node.js 20+ and no external dependencies, run
+Once the terms and directed relations are defined, check the proposed paths against the template registry. This example uses a software release review.
 
 ```sh
-git clone https://github.com/philngt/oes.git
-cd oes
 node bin/oes.mjs plan-topology examples/change-trace.topology.json
 ```
 
@@ -63,7 +85,7 @@ The [example brief](examples/change-trace.topology.json) describes a release rev
 | Who is assigned to the tracked task? | **Extend** the path into Delivery | The assignment identifies P-BINH. A second person has the same name. |
 | Which commits reached production? | **Defer** until Operations supplies deployment evidence | Unknown |
 
-The CLI checks the paths you specify, selects a covering template for each view and flags where a join could multiply rows. Add `--json` for the glossary, source mappings, relation meanings and cardinalities. The [fixture tests](tests/topology-example.test.mjs) demonstrate the answers separately. The planner does not query your data or compute metrics.
+`plan-topology` checks the paths in a design brief, selects a covering template for each view and flags where a join could multiply rows. Add `--json` for the glossary, source mappings, relation meanings and cardinalities. The [fixture tests](tests/topology-example.test.mjs) demonstrate the answers separately. The planner does not query your data or compute metrics.
 
 **[Design your own topology](docs/topology-strategy.md)** · [Warehouse example](docs/topology-strategy.md#warehouse-example) · [Guide for agents](skills/ontology-select/SKILL.md)
 
@@ -73,6 +95,7 @@ A **topology** chooses the paths in scope. The **ontology** defines what each ty
 
 | Need | Start here | Output |
 | --- | --- | --- |
+| Understand how the answer will be used | [ontology-discover](skills/ontology-discover/SKILL.md) | Usage needs, available evidence and unresolved questions |
 | Choose boundaries and compare alternatives | [ontology-select](skills/ontology-select/SKILL.md) | A decision, view-specific paths, gaps and reasons to revisit |
 | Define or reconcile terms | [Template contracts](docs/template-contracts.md) and [authoring guide](docs/template-authoring.md) | Versioned `oes/v1` templates |
 | Connect actual records | [Source adapters](adapters/README.md) and [evidence policy](docs/evidence-policy.md) | `oes.graph/v1` assertions with stable IDs and provenance |
@@ -85,7 +108,7 @@ The registry includes [shared identities](templates/agents/ontology.json), [know
 
 Try this request with the [12 skills](skills/README.md).
 
-> We want to report retained revenue by SKU. Orders have many lines and many refunds. Refunds identify the order only. Compare the possible paths, show what we can safely report today and explain what information is missing.
+> Help me understand returns. Look at our available reports and data, ask what you need to know about how I’ll use the results, then recommend a topology. Show why you chose it and what would change your recommendation.
 
 | Host | Install from this repository |
 | --- | --- |

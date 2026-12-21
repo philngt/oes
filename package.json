@@ -2,7 +2,7 @@
   "name": "@philngt/ontology-engineering-skills",
   "version": "0.2.0",
   "private": true,
-  "description": "Design semantic topologies for decisions and metrics. Map source records to a shared glossary and choose evidence-backed paths across domains.",
+  "description": "Discover how people will use the data, examine available sources and recommend a semantic topology for each decision.",
   "type": "module",
   "engines": {
     "node": ">=20"

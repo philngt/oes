@@ -80,7 +80,7 @@ Examples of supported workspace locations (confirm against your installed host v
 
 ## Using the skills
 
-Start with [ontology-select](../skills/ontology-select/SKILL.md) for a [topology decision](topology-strategy.md). Try this prompt with the [synthetic change records](../examples/sources/cross-domain.md).
+Start with [ontology-discover](../skills/ontology-discover/SKILL.md) to investigate a goal and [ontology-select](../skills/ontology-select/SKILL.md) to recommend a topology. See [usage and data discovery](topology-discovery.md). Try this prompt with the [synthetic change records](../examples/sources/cross-domain.md).
 
 > We need to decide which changes need a traceability review. Compare counting commits with measuring the share that explicitly declare work on a ticket. Which domains and keys does each view need? Show where a ticket mention falls short and what we would need to establish deployment.
 
@@ -93,6 +93,7 @@ The 12 skills describe **procedures**. Their steps are not automatic shell comma
 To try the planner and checks from a local checkout, run
 
 ```bash
+node bin/oes.mjs recommend-topology examples/shop.needs.json examples/shop.inventory.json --json
 node bin/oes.mjs plan-topology examples/change-trace.topology.json --json
 npm test
 npm run validate
