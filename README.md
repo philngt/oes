@@ -4,6 +4,22 @@
 
 **Start with a need and the data you already have.** An agent investigates how the result will be used, examines authorized samples and asks about the decisions that remain unclear. OES then proposes which domains to connect, which paths to keep separate and what evidence is missing. You can begin with a question in your own words.
 
+## First setup or focused analysis?
+
+| Mode | When to use it | What you get |
+| --- | --- | --- |
+| [Deep initialization](docs/deep-init.md) | Start a project with incomplete requirements. Ask for `/ontology-discover deep` in a compatible host. | A respondent agent answers from authorized documents. OES checks citations, simulates source outages and prepares a baseline with open decisions. |
+| [Focused analysis](docs/topology-discovery.md) | Assess a specific need or revisit one change. | A recommended topology, alternatives and data gaps. |
+
+Try the first setup with [saved respondent answers](examples/shop.answers.json) and synthetic data from this checkout.
+
+```sh
+node bin/oes.mjs init-topology examples/shop.start.json examples/shop.inventory.json \
+  --answers examples/shop.answers.json --source-root .
+```
+
+Nine of ten questions have cited answers. The agent leaves the refund allocation rule for Finance to decide. The CLI can also [call a local respondent](docs/deep-init.md#optional-local-respondent-program).
+
 ## From a request to a topology
 
 > “We need a report on returns before month end.”
@@ -106,7 +122,7 @@ The registry includes [shared identities](templates/agents/ontology.json), [know
 
 ## Use with an agent
 
-Try this request with the [12 skills](skills/README.md).
+Try this request with the [13 skills](skills/README.md).
 
 > Help me understand returns. Look at our available reports and data, ask what you need to know about how I’ll use the results, then recommend a topology. Show why you chose it and what would change your recommendation.
 

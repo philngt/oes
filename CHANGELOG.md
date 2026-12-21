@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — deep initialization
+
+- Add a read-only interview respondent as the thirteenth skill. The interviewer asks for evidence, keeps unsupported decisions open and can follow up on data gaps.
+- Add `init-topology` for [deep discovery](docs/deep-init.md). Bind answers to the input snapshot, check cited lines and hashes, compare source outage scenarios and write an optional new baseline.
+- Include a replayable synthetic interview. The existing recommendation and template planning commands remain available independently.
+
 ## Unreleased — semantic topology strategy
 
 - Investigate the intended use and the available data with `ontology-discover`. Use `ontology-select` to generate and compare designs before writing a topology brief.

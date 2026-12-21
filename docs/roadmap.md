@@ -4,11 +4,12 @@ The next design question is which decision a team can make reliably with the ava
 
 ## Current foundation
 
+- [Deep initialization](deep-init.md) with a source-grounded interview, a review baseline and source outage simulations.
 - [Topology discovery](topology-discovery.md) from usage questions and tabular samples, including key coverage, candidate comparison, ambiguous choices and missing evidence.
 - [Topology planning](topology-strategy.md) for authored paths, including domain boundaries, source keys, relationship meanings, cardinality risks and deferred questions.
 - Shared evidence-first primitives and reusable typed relationship contracts.
 - Four domain templates, a shared agents vocabulary and one cross-domain composition.
-- Twelve agent skills with explicit inputs, procedures, quality gates and handoffs.
+- Thirteen agent skills with explicit inputs, procedures, quality gates and handoffs.
 - Deterministic template/graph validation and synthetic grounded fixtures.
 - DOT and JSON-LD assertion-record export; tests for composition conflicts and invalid graphs.
 - Described relation meanings, explicit identity/attribution/work bridges and a static cross-domain trace, with bounded competency-question tests. See [template contracts](template-contracts.md).

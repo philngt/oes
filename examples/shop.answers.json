@@ -1,0 +1,134 @@
+{
+  "apiVersion": "oes.answers/v1",
+  "snapshot": "21a70fdf9a9486adfad93b35ae8bb012456ece8d0ac47f593228e4e0e34d0bd4",
+  "answers": [
+    {
+      "id": "decision",
+      "status": "supported",
+      "value": "Finance will reconcile the month-end payout and decide whether it can publish a refund breakdown by product.",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L2",
+          "excerpt": "Finance will reconcile the month-end payout and decide whether it can publish a refund breakdown by product."
+        }
+      ]
+    },
+    {
+      "id": "retained:owner",
+      "status": "supported",
+      "value": "Finance",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L3",
+          "excerpt": "The Finance team owns the reconciliation. Keep one result for each paid order, identified within its tenant."
+        }
+      ]
+    },
+    {
+      "id": "retained:subject",
+      "status": "supported",
+      "value": "Order",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L3",
+          "excerpt": "The Finance team owns the reconciliation. Keep one result for each paid order, identified within its tenant."
+        }
+      ]
+    },
+    {
+      "id": "retained:requires",
+      "status": "supported",
+      "value": {
+        "paidAmount": "sum",
+        "settledRefundAmount": "sum"
+      },
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L4",
+          "excerpt": "For every order, subtract the sum of settled refunds from the sum of payments through month end, in one currency. Keep orders without refunds in scope."
+        }
+      ]
+    },
+    {
+      "id": "retained:rule",
+      "status": "supported",
+      "value": "Return one result per paid order identified within its tenant. Through month end, sum payments and subtract refunds settled by the cutoff, using one currency. Include paid orders with no refunds.",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L3-L4",
+          "excerpt": "The Finance team owns the reconciliation. Keep one result for each paid order, identified within its tenant.\nFor every order, subtract the sum of settled refunds from the sum of payments through month end, in one currency. Keep orders without refunds in scope."
+        }
+      ]
+    },
+    {
+      "id": "retained:counterexample",
+      "status": "supported",
+      "value": "Exclude a refund still pending at the end of March. If it settles in April, count it in April.",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L5",
+          "excerpt": "A refund requested in March but settled in April belongs in April. Never include a pending refund in March."
+        }
+      ]
+    },
+    {
+      "id": "by-sku:subject",
+      "status": "supported",
+      "value": "OrderLine",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L6",
+          "excerpt": "For the product report, start from each paid order line, look up the SKU and sum the settled refund amount attributable to that line. Group these amounts by SKU through month end."
+        }
+      ]
+    },
+    {
+      "id": "by-sku:requires",
+      "status": "supported",
+      "value": {
+        "sku": "lookup",
+        "settledRefundAmount": "sum"
+      },
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L6",
+          "excerpt": "For the product report, start from each paid order line, look up the SKU and sum the settled refund amount attributable to that line. Group these amounts by SKU through month end."
+        }
+      ]
+    },
+    {
+      "id": "by-sku:rule",
+      "status": "unknown",
+      "reason": "The review calls for grouping settled refunds by SKU through month end using paid order lines. The feed identifies only the order, and Finance has not approved a rule for allocating the refund to individual lines."
+    },
+    {
+      "id": "by-sku:counterexample",
+      "status": "supported",
+      "value": "When an order contains two products, do not assign the full order refund to both products.",
+      "evidence": [
+        {
+          "uri": "examples/sources/shop-review.md",
+          "sha256": "cbad868ad58f1915df1a5d770fd21b225b703cbc67ca0aa62dca7ad5dcbf3990",
+          "locator": "L7",
+          "excerpt": "Two products on the same order do not justify charging the entire refund to both products."
+        }
+      ]
+    }
+  ]
+}

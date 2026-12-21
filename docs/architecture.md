@@ -10,6 +10,7 @@ Start with [usage and data discovery](topology-discovery.md). The agent interpre
 
 | Artifact | Job | Boundary |
 | --- | --- | --- |
+| [Deep initialization](deep-init.md) | Separate interviewer and respondent roles, verify citations, rerun affected views without each selected source | The `oes.initialization/v1` baseline requires review. Hypotheses, conflicts and unknown answers stay open |
 | `oes.needs/v1` | Capture decisions, questions, grain and required values | The agent elicits the intended use in ordinary language |
 | `oes.inventory/v1` | Describe scoped identities, fields, declared references and sample rows | The agent inspects authorized snapshots and records what they cover |
 | `recommend-topology` | Profile the samples and propose a topology with alternatives and next questions | A recommendation needs semantic review before adoption |

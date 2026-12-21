@@ -4,6 +4,8 @@
 
 Start with the action this report will change. Finance may be reconciling payments, while Merchandising may want to identify products that come back frequently. Those decisions require different observations. The user can start with that sentence alone. OES can investigate without a prewritten path, ontology template or instance graph.
 
+For a first project assessment, [deep initialization](deep-init.md) adds a respondent agent, source checks and dependency analysis.
+
 ## Investigate before asking
 
 1. Use [ontology-discover](../skills/ontology-discover/SKILL.md) to inspect authorized reports, queries, source definitions and representative records. Identify who acts on the answer, how often and what a wrong answer would cost.

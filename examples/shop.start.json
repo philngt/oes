@@ -1,0 +1,7 @@
+{
+  "apiVersion": "oes.needs/v1",
+  "needs": [
+    {"id": "retained", "question": "How much did the shop keep from each order this month?"},
+    {"id": "by-sku", "question": "How much of the refund belongs to each SKU?", "owner": "Finance"}
+  ]
+}

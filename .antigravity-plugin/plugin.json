@@ -6,7 +6,7 @@
   "description": "Discover how people will use the data, examine available sources and recommend a semantic topology for each decision.",
   "logo": "assets/oes-icon.svg",
   "suggestedPrompts": [
-    "Investigate our returns data, clarify how we will use it and recommend the topology that fits.",
+    "Initialize OES in deep mode. Have a second agent answer from the approved notes and test the impact of missing sources.",
     "Model a repository's services, APIs, events and dependencies as a software ontology.",
     "Connect workflow decisions to source code changes with traceable evidence."
   ],

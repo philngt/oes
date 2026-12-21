@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/philngt/oes  
 **License:** [MIT](../LICENSE)  
-**Package:** `ontology-engineering-skills` (12 reusable skills; no MCP server or background hooks)
+**Package:** `ontology-engineering-skills` (13 reusable skills; no MCP server or background hooks)
 
 This repository doubles as a multi-host agent plugin: **one canonical `skills/` directory**, with host-specific manifests pointing to the same content. Installing the plugin does not install an external service or give it special network privileges.
 
@@ -88,7 +88,9 @@ For an existing model, ask a narrower question.
 
 > Review the service boundaries and Kafka events in this repository. Identify unsupported links and check the source evidence.
 
-The 12 skills describe **procedures**. Their steps are not automatic shell commands, and installation alone will not crawl documents, access your accounts, or create a knowledge graph.
+For first setup, ask the host to run `/ontology-discover deep` with a read-only [interview respondent](../skills/ontology-interviewee/SKILL.md). See [deep initialization](deep-init.md) for native delegation, replay and a local adapter.
+
+The 13 skills describe **procedures**. Their steps are not automatic shell commands, and installation alone will not crawl documents, access your accounts, or create a knowledge graph.
 
 To try the planner and checks from a local checkout, run
 
