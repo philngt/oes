@@ -1,0 +1,42 @@
+{
+  "apiVersion": "oes/v1",
+  "kind": "OntologyTemplate",
+  "metadata": {
+    "id": "mentions",
+    "version": "0.1.0",
+    "description": "Source occurrences, explicitly cited identity links and competing interpretations"
+  },
+  "extends": ["agents"],
+  "entityTypes": {
+    "Mention": {
+      "parent": "Entity",
+      "description": "One exact surface occurrence within an Evidence excerpt. A span can have no known referent or several candidates.",
+      "properties": {
+        "surface": {"type": "string", "required": true},
+        "begin": {"type": "integer", "required": true, "description": "Inclusive UTF-16 offset in the excerpt"},
+        "end": {"type": "integer", "required": true, "description": "Exclusive UTF-16 offset in the excerpt"},
+        "kind": {"type": "string", "required": true, "enum": ["name", "alias", "pronoun", "other"]}
+      }
+    }
+  },
+  "relationTypes": {
+    "locatedIn": {
+      "from": ["Mention"],
+      "to": ["Evidence"],
+      "cardinality": "many-to-one",
+      "description": "Anchors a literal occurrence to the single cited excerpt that contains it. This identifies the text, not its referent."
+    },
+    "refersTo": {
+      "from": ["Mention"],
+      "to": ["Entity"],
+      "cardinality": "many-to-many",
+      "description": "Attributes the occurrence to a proposed or recorded entity in context. Multiple possible referents remain distinct. A name match alone cannot settle identity.",
+      "properties": {
+        "method": {"type": "string", "required": true, "enum": ["declaration", "rule", "model", "review"], "description": "Origin of this attribution, independent of assertion status"}
+      }
+    }
+  },
+  "constraints": [
+    {"id": "mentions:anchor", "kind": "requiresEdge", "nodeType": "Mention", "edgeType": "locatedIn", "direction": "out", "severity": "error"}
+  ]
+}

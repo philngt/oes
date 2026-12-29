@@ -120,6 +120,16 @@ A **topology** chooses the paths in scope. The **ontology** defines what each ty
 
 The registry includes [shared identities](templates/agents/ontology.json), [knowledge](templates/knowledge-evidence/ontology.json), [software](templates/software-system/ontology.json), [workflows](templates/workflow-process/ontology.json), [people](templates/people-relationship/ontology.json) and [cross-domain bridges](templates/cross-domain/ontology.json). Each can serve many views. A view only needs the terms on its reviewed path.
 
+## Trace a name back to its source
+
+The [mentions template](docs/mentions.md) separates a span of text from the entities it may identify. Try a synthetic account record with two people called Lan. See the cited backlinks, the ambiguous signature and a two-hop view of the accounts connected to one employee.
+
+```sh
+node bin/oes.mjs mention-view examples/mentions.graph.json examples/mentions.query.json --source-root . --json
+```
+
+Only excerpts through the requested line contribute to the view. Unlinked name matches remain suggestions. The command runs locally on a prepared graph and checks the evidence against the supplied snapshot.
+
 ## Use with an agent
 
 Try this request with the [13 skills](skills/README.md).

@@ -1,0 +1,41 @@
+{
+  "apiVersion": "oes.graph/v1",
+  "template": "mentions",
+  "metadata": {"synthetic":true},
+  "nodes": [
+    {"id":"src","type":"Source","properties":{"uri":"examples/sources/mentions.md","version":"v1","sha256":"c2b4598a4eebf54d7f2031a27ce88f5a8755714c70c9093ec867089089cb0634"}},
+    {"id":"e1","type":"Evidence","properties":{"sourceId":"src","locator":"L1","excerpt":"Lan from Sales, also known as L, is represented by the Lan Desk account."}},
+    {"id":"e2","type":"Evidence","properties":{"sourceId":"src","locator":"L2","excerpt":"L signed in as Lan Desk."}},
+    {"id":"e3","type":"Evidence","properties":{"sourceId":"src","locator":"L3","excerpt":"A note signed Lan could refer to either of two people with that name, one in Sales and one in Support."}},
+    {"id":"e4","type":"Evidence","properties":{"sourceId":"src","locator":"L4","excerpt":"The Lan Backup account also represents the same Sales employee."}},
+    {"id":"e5","type":"Evidence","properties":{"sourceId":"src","locator":"L5","excerpt":"Nhi from Finance opened a new account."}},
+    {"id":"p-lan","type":"Person","properties":{"name":"Lan"}},
+    {"id":"p-other","type":"Person","properties":{"name":"Lan"}},
+    {"id":"desk","type":"Actor","properties":{"name":"Lan Desk"}},
+    {"id":"backup","type":"Actor","properties":{"name":"Lan Backup"}},
+    {"id":"p-future","type":"Person","properties":{"name":"Nhi"}},
+    {"id":"m-lan","type":"Mention","properties":{"surface":"Lan","begin":0,"end":3,"kind":"name"}},
+    {"id":"m-alias","type":"Mention","properties":{"surface":"L","begin":30,"end":31,"kind":"alias"}},
+    {"id":"m-desk","type":"Mention","properties":{"surface":"Lan Desk","begin":55,"end":63,"kind":"name"}},
+    {"id":"m-ambiguous","type":"Mention","properties":{"surface":"Lan","begin":14,"end":17,"kind":"name"}},
+    {"id":"m-backup","type":"Mention","properties":{"surface":"Lan Backup","begin":4,"end":14,"kind":"name"}},
+    {"id":"m-future","type":"Mention","properties":{"surface":"Nhi","begin":0,"end":3,"kind":"name"}}
+  ],
+  "edges": [
+    {"id":"at-lan","type":"locatedIn","from":"m-lan","to":"e1","assertionStatus":"asserted","evidenceIds":["e1"]},
+    {"id":"ref-lan","type":"refersTo","from":"m-lan","to":"p-lan","assertionStatus":"asserted","evidenceIds":["e1"],"properties":{"method":"declaration"}},
+    {"id":"at-alias","type":"locatedIn","from":"m-alias","to":"e1","assertionStatus":"asserted","evidenceIds":["e1"]},
+    {"id":"ref-alias","type":"refersTo","from":"m-alias","to":"p-lan","assertionStatus":"asserted","evidenceIds":["e1"],"properties":{"method":"declaration"}},
+    {"id":"at-desk","type":"locatedIn","from":"m-desk","to":"e1","assertionStatus":"asserted","evidenceIds":["e1"]},
+    {"id":"ref-desk","type":"refersTo","from":"m-desk","to":"desk","assertionStatus":"asserted","evidenceIds":["e1"],"properties":{"method":"declaration"}},
+    {"id":"desk-person","type":"representsPerson","from":"desk","to":"p-lan","assertionStatus":"asserted","evidenceIds":["e1"]},
+    {"id":"at-ambiguous","type":"locatedIn","from":"m-ambiguous","to":"e3","assertionStatus":"asserted","evidenceIds":["e3"]},
+    {"id":"ref-sales","type":"refersTo","from":"m-ambiguous","to":"p-lan","assertionStatus":"hypothesis","evidenceIds":["e3"],"properties":{"method":"rule"}},
+    {"id":"ref-support","type":"refersTo","from":"m-ambiguous","to":"p-other","assertionStatus":"hypothesis","evidenceIds":["e3"],"properties":{"method":"rule"}},
+    {"id":"at-backup","type":"locatedIn","from":"m-backup","to":"e4","assertionStatus":"asserted","evidenceIds":["e4"]},
+    {"id":"ref-backup","type":"refersTo","from":"m-backup","to":"backup","assertionStatus":"asserted","evidenceIds":["e4"],"properties":{"method":"declaration"}},
+    {"id":"backup-person","type":"representsPerson","from":"backup","to":"p-lan","assertionStatus":"asserted","evidenceIds":["e4"]},
+    {"id":"at-future","type":"locatedIn","from":"m-future","to":"e5","assertionStatus":"asserted","evidenceIds":["e5"]},
+    {"id":"ref-future","type":"refersTo","from":"m-future","to":"p-future","assertionStatus":"asserted","evidenceIds":["e5"],"properties":{"method":"declaration"}}
+  ]
+}
