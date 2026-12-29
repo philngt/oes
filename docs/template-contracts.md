@@ -10,6 +10,7 @@ The normative vocabulary is in `core/ontology.json` and `templates/*/ontology.js
 | --- | --- | --- |
 | `core` | Entity, Source, Evidence, Claim, Event | Portable identity, provenance and statements. Attribution belongs to a domain that knows the participant model. |
 | `agents` | Actor, Person, `representsPerson` | Actor is a source-facing participant or work owner; Person is an individual human. They are sibling Entity types, not aliases or subclasses of one another. |
+| [`mentions`](mentions.md) | Mention, `locatedIn`, `refersTo` | A cited occurrence is distinct from the possible entities it denotes. Literal matches remain suggestions. |
 | `knowledge-evidence` | Conversation, Message, Topic, Decision, ActionItem, Ticket | Recorded speech, decisions and follow-up records. A speaker, proposer, decision maker and assignee can be different actors. |
 | `software-system` | Source/code, service, interface, event, storage, configuration and deployment concepts | A declaration or static dependency is distinguishable from an observed execution through its source evidence. |
 | `workflow-process` | Process, Step, Task, Role, Team, Policy, interaction concepts | Process definitions and assignments do not establish execution or completion. |
@@ -37,7 +38,7 @@ Actor can represent a human, organization or software participant. `representsPe
 | `Step --performedByRole--> Role` | The process defines a role responsible for performing the step. | This is not a particular person, a step execution or a complete RACI model. |
 | `Step --precedes--> Step` | The process declares intended order. | The current validator does not check cycles or execution order. A workflow loop needs an explicitly chosen transition model. |
 
-All other relation meanings are described in their owning JSON template. There are 54 relation definitions across core and the six templates; the authoring test checks that every one has a description. That test checks the presence of the contract, not the correctness of its prose.
+All other relation meanings are described in their owning JSON template. The authoring test checks that every relation has a description. Domain owners review the meaning of the prose.
 
 ### Identity, display and semantic requirements
 

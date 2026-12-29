@@ -52,12 +52,12 @@ test('every bundled relation has an explicit semantic description',()=>{
   }
 });
 
-test('shared agents compose workflow and people, and all six templates share one core',()=>{
+test('shared agents compose workflow and people, and all bundled templates share one core',()=>{
   const peopleWorkflow=compose('test-people-workflow',['workflow-process','people-relationship']);
   assert.deepEqual(validateTemplate(peopleWorkflow),[]);
   assert.deepEqual(peopleWorkflow.entityTypes.Person,registry.agents.entityTypes.Person);
   const combined=compose('test-all-domains',[
-    'agents','knowledge-evidence','software-system','workflow-process','people-relationship','cross-domain'
+    'agents','knowledge-evidence','software-system','workflow-process','people-relationship','cross-domain','mentions'
   ]);
   assert.deepEqual(validateTemplate(combined),[]);
   assert.deepEqual(combined.entityTypes.Actor,registry.agents.entityTypes.Actor);

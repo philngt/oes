@@ -4,6 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {resolve,join,dirname,isAbsolute} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {compileTemplate,validateTemplate,validateGraph,exportJSONLD,exportDOT} from '../lib/engine.mjs';
+import {validateMentionAnchors} from '../lib/mention-anchors.mjs';
+import {createMentionView} from '../lib/mentions.mjs';
 import {validateEvidence} from '../lib/evidence.mjs';
 import {planTopology} from '../lib/topology.mjs';
 import {recommendTopology} from '../lib/recommend.mjs';
@@ -23,6 +25,7 @@ function usage(){
  oes init-topology <needs.json> <inventory.json> [--answers <file> | --agent <absolute-program>] [--source-root <path>] [-o <new-file>] [--json]
  oes recommend-topology <needs.json> <inventory.json> [--json]
  oes plan-topology <brief.json> [--json]
+ oes mention-view <graph.json> <query.json> --source-root <path> [--json]
  oes check-all [--warnings-as-errors] [--require-hash] [--json]
  oes check-template <id> [--json]
  oes compile-template <id> -o <path>
@@ -107,13 +110,33 @@ function runAgent(program,sourceRoot,request){
   try{return JSON.parse(child.stdout);}
   catch{throw Error('Respondent returned invalid JSON');}
 }
-function emit(command,diagnostics,options,{evidence,plan,recommendation,initialization}={}){
+function checkedGraph(graph,schema){
+  const diagnostics=validateGraph(graph,schema);
+  if(schema.constraints.some(c=>c.id==='mentions:anchor')&&!diagnostics.some(d=>d.severity==='error')){
+    diagnostics.push(...validateMentionAnchors(graph));
+  }
+  return diagnostics;
+}
+function mentionView(graph,query,schema,sourceRoot){
+  const diagnostics=checkedGraph(graph,schema);
+  const {checked,skipped,diagnostics:citations}=validateEvidence(graph,{sourceRoot,requireHash:true});
+  diagnostics.push(...citations);
+  const evidence={checked,skipped};
+  if(diagnostics.length)return {diagnostics,evidence};
+  return {...createMentionView()(graph,query),evidence};
+}
+function emit(command,diagnostics,options,{evidence,plan,recommendation,initialization,view}={}){
   const passed=!diagnostics.some(d=>d.severity==='error'||(options['--warnings-as-errors']&&d.severity==='warning'));
-  const report={command,passed,diagnostics,evidence,plan,recommendation,initialization};
+  const report={command,passed,diagnostics,evidence,plan,recommendation,initialization,view};
   if(options['--json'])console.log(JSON.stringify(report,null,2));
   else{
     for(const d of diagnostics)console.log(`${d.severity.toUpperCase()} ${d.code} ${d.path}: ${d.message}`);
     if(evidence)console.log(`Evidence: ${evidence.checked} checked, ${evidence.skipped} skipped`);
+    if(view){
+      for(const {target,occurrences} of view.backlinks)console.log(target+' ← '+occurrences.map(m=>m.evidenceId+'['+m.begin+','+m.end+')').join(', '));
+      for(const link of view.neighborhood)console.log('Hop '+link.hop+' · '+link.from+' → '+link.type+' → '+link.to);
+      console.log('Pending: '+view.pending.length+' · reviewed: '+view.decisions.length+' · unlinked spans: '+view.suggestions.length+' (use --json for alternatives and citations)');
+    }
     if(plan)printPlan(plan);
     if(recommendation)printRecommendation(recommendation);
     if(initialization)printInitialization(initialization);
@@ -153,6 +176,16 @@ function run(){
     const {diagnostics,plan}=planTopology(load(p[0]),r);
     return emit(cmd,diagnostics,o,{plan});
   }
+  if(cmd==='mention-view'){
+    if(p.length!==2||!o['--source-root']||Object.keys(o).some(k=>!['--source-root','--json','--require-hash','--warnings-as-errors'].includes(k))){
+      throw Error('Expected a graph, a query and --source-root for mention-view');
+    }
+    const graph=load(p[0]);
+    const schema=compileTemplate(graph.template,r);
+    if(!schema.constraints.some(c=>c.id==='mentions:anchor'))throw Error('Expected a mentions graph');
+    const result=mentionView(graph,load(p[1]),schema,resolve(o['--source-root']));
+    return emit(cmd,result.diagnostics,{...o,'--warnings-as-errors':true},result);
+  }
   if(cmd==='check-all'){
     if(p.length)throw Error('check-all takes no positional arguments');
     const diagnostics=[],evidence={checked:0,skipped:0};
@@ -174,8 +207,14 @@ function run(){
     }
     for(const file of files.filter(x=>x.endsWith('.graph.json'))){
       const graph=load(join(ROOT,'examples',file)),schema=compileTemplate(graph.template,r);
+      if(graph.template==='mentions'){
+        const result=mentionView(graph,load(join(ROOT,'examples',file.replace(/\.graph\.json$/,'.query.json'))),schema,ROOT);
+        for(const d of result.diagnostics)diagnostics.push({...d,path:`${file}:${d.path}`});
+        evidence.checked+=result.evidence.checked;evidence.skipped+=result.evidence.skipped;
+        continue;
+      }
       const report=validateEvidence(graph,{sourceRoot:ROOT,requireHash:!!o['--require-hash']});
-      for(const d of [...validateGraph(graph,schema),...report.diagnostics])diagnostics.push({...d,path:`${file}:${d.path}`});
+      for(const d of [...checkedGraph(graph,schema),...report.diagnostics])diagnostics.push({...d,path:`${file}:${d.path}`});
       evidence.checked+=report.checked;evidence.skipped+=report.skipped;
     }
     return emit(cmd,diagnostics,o,{evidence});
@@ -194,7 +233,7 @@ function run(){
   if(!withEvidence&&(o['--require-hash']||o['--source-root']))throw Error('Use --with-evidence to enable source checking');
   if(cmd.startsWith('export-')&&!output)throw Error('Missing -o <path>');
   const graph=load(p[0]),schema=compileTemplate(o['--template']||graph.template,r);
-  const diagnostics=validateGraph(graph,schema);let evidence;
+  const diagnostics=checkedGraph(graph,schema);let evidence;
   if(withEvidence){
     const result=validateEvidence(graph,{sourceRoot:resolve(o['--source-root']||process.cwd()),requireHash:!!o['--require-hash']});
     diagnostics.push(...result.diagnostics);evidence={checked:result.checked,skipped:result.skipped};

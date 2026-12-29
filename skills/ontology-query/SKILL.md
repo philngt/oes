@@ -23,6 +23,10 @@ Read [AGENTS.md](../../AGENTS.md), [architecture](../../docs/architecture.md), a
 4. Use JSON graph traversal contracts first. Add SPARQL/Cypher only when a real backend and mapping exist.
 5. Prepare golden query results and ensure that inferences are never silently presented as explicit facts.
 
+## Bounded mention queries
+
+Use the [local mention view](../../docs/mentions.md) for a source-scoped backlink index and up to two hops of cited domain links. Limit the supplied snapshot to authorized data. Give the reader the scoped view and keep validation diagnostics and raw graph exports separate. Inspect the pending queue before interpreting an empty result.
+
 ## Deliverables
 
 - query-contracts.json

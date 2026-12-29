@@ -23,6 +23,10 @@ Read [AGENTS.md](../../AGENTS.md), [architecture](../../docs/architecture.md), a
 4. Maintain a merge log with before/after IDs, evidence, reviewer, timestamp and rollback plan.
 5. Preserve source record IDs and aliases; provide a stable canonical ID only after sufficient justification.
 
+## When the graph contains text occurrences
+
+For [cited mentions](../../docs/mentions.md), run `node bin/oes.mjs mention-view <graph.json> <query.json> --source-root <approved-snapshot> --json`. Inspect the exact occurrence and every competing target. Keep literal matches and personal choices separate from identity assertions. Recheck the source and candidate set after a revision change.
+
 ## Deliverables
 
 - identity-map.json

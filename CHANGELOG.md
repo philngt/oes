@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — evidence-backed mentions
+
+- Add an optional [mentions template and local view](docs/mentions.md) with exact span checks, reverse links, literal alias suggestions and a separate queue for competing identity assertions.
+- Filter by source revision and line cutoff before traversal, preserve individual citations on grouped links and support reversible, snapshot-bound review choices. Existing templates and graph versions stay unchanged.
+
 ## Unreleased — deep initialization
 
 - Add a read-only interview respondent as the thirteenth skill. The interviewer asks for evidence, keeps unsupported decisions open and can follow up on data gaps.

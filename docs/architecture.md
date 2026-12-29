@@ -73,6 +73,10 @@ Agent Skills are prompt-level procedures under `skills/*/SKILL.md`. Template man
 
 Template descriptions and the competency-question catalog guide authors and are exercised by bounded fixture tests. They are not an executable query DSL. Template versions are metadata; `extends` resolves literal registry IDs, not version ranges. See [compatibility and upgrade notes](semantic-foundation-compatibility.md) for custom registries and downstream consumers.
 
+## Local mention views
+
+The optional [mentions template](mentions.md) anchors a text occurrence directly to Evidence. The bounded projection supports backlinks, local alias suggestions and one or two hops through visible domain links. Its in-memory cache reuses literal positions across queries. Persistent graph storage, unrestricted queries and authorization stay with the consuming application.
+
 ## Extension points
 
 - Parser adapters: structured output with source references and confidence.
